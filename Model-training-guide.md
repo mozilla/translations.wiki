@@ -84,7 +84,7 @@ You can also add some dataset specific fixes like detokenizaiton [here](https://
 
 After everything is configured do `make run`. It will compile Marian and other tools first which is important to do on the target machine in cluster mode.
 
-Then it will start downloading the data. It often fails on some datasets either because hitting rate limits of the servers of because some resources are just unavailable. It's a good idea to restart several times and then after inspecting the logs remove red datasets from config.
+Then it will start downloading the data. It often fails on some datasets either because of hitting the rate limits of the servers or because some resources are just unavailable. It's a good idea to restart several times and then after inspecting the logs remove broken datasets from the config.
 
 When datasets are downloaded, cleaning procedures start.
 
@@ -113,8 +113,8 @@ marian-args:
 
 You can check training logs to see Marian output or run Tensorboard to look at training curves (currently requires restarting after a new model was added, because the tool that converts Marian logs to Tensorboard doesn't do it automatically). 
 
-Also check `models/<lang-pair>/<experiment>/evaluation` folder to see BLEU and chrF numbers on evaluation datasets.
+Also, check `models/<lang-pair>/<experiment>/evaluation` folder to see BLEU and chrF numbers on evaluation datasets.
 
-## Out of memory issues
+## Out-of-memory issues
 
-Usually, by the time we train the student, it's so much data that it might not fit in 128 GB of RAM. For very high resource languages like French it can happen in teacher training state. The workaround is to remove `--shuffle-in-ram` from the [training script](https://github.com/mozilla/firefox-translations-training/blob/main/pipeline/train/train.sh) and add `--shuffle batches` to the student [training script](https://github.com/mozilla/firefox-translations-training/blob/main/pipeline/train/train.sh). More details in the [issue](https://github.com/mozilla/firefox-translations-training/issues/21).
+Usually, by the time we train the student, it's so much data that it might not fit in 128 GB of RAM. For very high-resource languages like French it can happen in a teacher training state. The workaround is to remove `--shuffle-in-ram` from the [training script](https://github.com/mozilla/firefox-translations-training/blob/main/pipeline/train/train.sh) and add `--shuffle batches` to the student [training script](https://github.com/mozilla/firefox-translations-training/blob/main/pipeline/train/train.sh). More details in the [issue](https://github.com/mozilla/firefox-translations-training/issues/21).
